@@ -22,10 +22,27 @@ tab = browser.new_tab()
 tab.start()
 tab.Page.enable()
 
+def get_tab():
+    global tab
+    tabs = [t for t in browser.list_tab() if not t.is_nirvana]  # skip dead tabs
+    tab = tabs[0] if tabs else browser.new_tab()
+    tab.start()
+    tab.Page.enable()
+
 def load_url(url):
+    global tab
     log.info("loading url: %s", url)
-    tab.Page.stopLoading()
-    tab.Page.navigate(url=url)
+    try:
+        tab.Page.stopLoading()
+        tab.Page.navigate(url=url)
+    except Exception as e:
+        log.warning("tab call failed (%s), reacquiring tab", e)
+        try:
+            tab.stop()
+        except Exception:
+            pass
+        get_tab()
+        tab.Page.navigate(url=url)
 
 # --- shared state ---
 lock = threading.Lock()

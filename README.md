@@ -47,7 +47,7 @@ On the tab Display, set everything to Never.
 ```
 sudo nano /etc/lightdm/lightdm.conf
 ```
-Find 
+Find under [Seat:*]
 ```
 #autologin-user=
 #autologin-user-timeout=0
@@ -66,7 +66,11 @@ Get this project in your home directory with git clone / wget or any other way.
 
 Double check if the hardcoded paths in the systemd files (.service) are correct.
 
+make sure the .py script is executable by the user.
+
 Edit the MQTT credential in the python file.
+
+if it doesn't exist yet, create the "~/.config/systemd/user/" folder.
 
 ```
 cp *.service ~/.config/systemd/user/
