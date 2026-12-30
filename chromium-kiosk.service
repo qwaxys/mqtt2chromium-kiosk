@@ -5,7 +5,7 @@ After=default.target
 [Service]
 Type=simple
 ExecStartPre=/bin/sleep 5
-ExecStart=/usr/bin/chromium --start-fullscreen --kiosk /home/hsbxl/mqtt2chromium-kiosk/start.html --remote-debugging-port=9222
+ExecStart=/usr/bin/chromium --start-fullscreen --kiosk %h/mqtt2chromium-kiosk/start.html --remote-debugging-port=9222
 Restart=always
 RestartSec=5
 Environment=DISPLAY=:0

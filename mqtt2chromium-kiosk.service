@@ -6,7 +6,7 @@ After=chromium-kiosk.service
 [Service]
 Type=simple
 ExecStartPre=/bin/sh -c 'until nc -z localhost 9222; do sleep 1; done'
-ExecStart=/home/hsbxl/mqtt2chromium-kiosk/mqtt2chromium-kiosk.py
+ExecStart=%h/mqtt2chromium-kiosk/mqtt2chromium-kiosk.py
 Restart=always
 RestartSec=5
 Environment=DISPLAY=:0
